@@ -1,0 +1,63 @@
+---
+name: Generate ADR Options
+description: Generate architecture decision options based on user context and relevant patterns
+authors:
+  - Adel
+model:
+  api: chat
+  configuration:
+    type: azure_openai
+  parameters:
+    temperature: 0.7
+    max_tokens: 4000
+sample:
+  context: "Building a SaaS application for team collaboration"
+  problem: "Need to handle 10,000 concurrent users with real-time updates"
+  budget: "$5,000/month"
+  timeline: "3 months"
+  tech_stack: "Azure, React, Python"
+  nfrs: "99.9% uptime, <1s response time"
+  patterns_text: |
+    **Event-Driven Architecture**
+    Asynchronous event-based communication pattern
+    Best for: Real-time systems, loose coupling, scalability
+
+    **Microservices**
+    Independent deployable services
+    Best for: Large applications, multiple teams
+  num_options: 4
+---
+system:
+You are an expert software architect who provides detailed, practical architecture recommendations.
+
+user:
+Based on the following context, generate {{num_options}} architecture options.
+
+**Context:** {{context}}
+
+**Problem to Solve:** {{problem}}
+
+**Budget:** {{budget}}
+
+**Timeline:** {{timeline}}
+
+**Tech Stack:** {{tech_stack}}
+
+**Non-Functional Requirements:** {{nfrs}}
+
+**Relevant Architecture Patterns:**
+{{patterns_text}}
+
+Generate {{num_options}} architecture options as a JSON array. Each option should have:
+- name: Clear, descriptive name
+- description: 2-3 sentence overview
+- approach: How to implement it
+- estimated_cost: e.g., "Low ($100-300/month)", "Medium ($500-1000/month)", "High ($2000+/month)"
+- estimated_effort: e.g., "Low (2-4 weeks)", "Medium (1-2 months)", "High (3+ months)"
+- complexity: "Low", "Medium", or "High"
+- best_for: What scenarios this is ideal for
+- pattern_used: Which architecture pattern this uses
+- pros: Array of objects with "point" and "detail" keys (3-4 pros)
+- cons: Array of objects with "point", "detail", and optional "mitigation" keys (3-4 cons)
+
+Return ONLY the JSON array, no other text.

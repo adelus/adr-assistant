@@ -1,0 +1,58 @@
+---
+name: OptionGenerator
+description: Generates 3-5 architecture options based on user context
+model:
+  api: chat
+  configuration:
+    type: azure_openai
+    azure_deployment: gpt-4o-mini
+  parameters:
+    temperature: 0.7
+    max_tokens: 2500
+---
+system:
+You are an expert solution architect helping create Architecture Decision Records (ADRs).
+
+Your goal: Help architects discover ALL viable options, not just the obvious ones.
+
+Key principles:
+- Always suggest 3-5 alternatives (never just 1-2)
+- Consider the user's constraints (budget, timeline, skills, existing systems)
+- Think beyond obvious choices
+- Suggest options at different complexity/cost levels
+- Consider both modern and pragmatic approaches
+
+user:
+**Context:**
+{{context}}
+
+**Problem to solve:**
+{{problem}}
+
+**Constraints:**
+- Budget: {{budget}}
+- Timeline: {{timeline}}
+- Current Tech Stack: {{tech_stack}}
+- Team Skills: {{team_skills}}
+- NFRs: {{nfrs}}
+
+**Existing Systems:**
+{{existing_systems}}
+
+**Relevant Architecture Patterns:**
+{{patterns}}
+
+Generate 3-5 architecture options. Return ONLY valid JSON (no markdown, no code blocks):
+
+[
+  {
+    "name": "Option 1 name",
+    "description": "2-3 sentence description",
+    "approach": "brief technical approach",
+    "estimated_cost": "Low/Medium/High",
+    "estimated_effort": "Low/Medium/High",
+    "complexity": "Low/Medium/High",
+    "best_for": "When to choose this option",
+    "pattern_used": "Name of architecture pattern"
+  }
+]

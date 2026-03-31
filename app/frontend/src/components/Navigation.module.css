@@ -1,0 +1,208 @@
+.nav {
+    width: 280px;
+    height: 100vh;
+    background: var(--gradient-primary);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0;
+    top: 0;
+    box-shadow: var(--shadow-lg);
+    z-index: 1000;
+    transition: transform 0.3s ease;
+}
+
+/* Mobile: hide nav by default, show with toggle */
+@media (max-width: 1024px) {
+    .nav {
+        transform: translateX(-100%);
+    }
+
+    .nav.open {
+        transform: translateX(0);
+    }
+}
+
+.menuToggle {
+    display: none;
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1001;
+    background: var(--gradient-primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 0.75rem 1rem;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+}
+
+@media (max-width: 1024px) {
+    .menuToggle {
+        display: block;
+    }
+}
+
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+}
+
+@media (max-width: 1024px) {
+    .overlay.open {
+        display: block;
+    }
+}
+
+.brand {
+    padding: var(--spacing-xl);
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #00d4ff 0%, #ffffff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav a {
+    display: block;
+    padding: var(--spacing-md) var(--spacing-xl);
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all var(--transition-base);
+    border-left: 3px solid transparent;
+}
+
+.nav a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    padding-left: calc(var(--spacing-xl) + var(--spacing-sm));
+}
+
+.nav a.active {
+    background: rgba(0, 212, 255, 0.2);
+    color: white;
+    border-left-color: var(--color-accent);
+    box-shadow: inset 0 0 10px rgba(0, 212, 255, 0.3);
+}
+
+.adminDivider {
+    margin: var(--spacing-lg) 0 var(--spacing-md) 0;
+    padding: var(--spacing-sm) var(--spacing-xl);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 1px;
+    text-align: left;
+}
+
+.footer {
+    margin-top: auto;
+    padding: var(--spacing-lg);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.authButton {
+    width: 100%;
+    padding: var(--spacing-md);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-base);
+}
+
+.authButton:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.brand h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #00d4ff 0%, #ffffff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.5px;
+}
+
+.tagline {
+    margin: var(--spacing-xs) 0 0 0;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.6);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.menu {
+    flex: 1;
+    padding: var(--spacing-lg) 0;
+}
+
+.menuItem,
+.menuItemActive {
+    width: 100%;
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    text-align: left;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border-left: 3px solid transparent;
+    transition: all var(--transition-base);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.menuItem:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    padding-left: var(--spacing-xl);
+}
+
+.menuItemActive {
+    background: rgba(0, 212, 255, 0.15);
+    color: white;
+    border-left-color: var(--color-accent);
+    padding-left: var(--spacing-xl);
+    box-shadow: inset 0 0 20px rgba(0, 212, 255, 0.1);
+}
+
+.divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: var(--spacing-lg) var(--spacing-lg);
+}
+
+.adminSection {
+    margin-top: var(--spacing-lg);
+}
+
+.adminLabel {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
